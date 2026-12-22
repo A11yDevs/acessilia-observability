@@ -1,0 +1,38 @@
+:root { font: 100%/1.5 system-ui, sans-serif; color: #10213c; background: #f5f8fc; }
+* { box-sizing: border-box; }
+body, h1, h2, dd, p { margin: 0; }
+.wrap { width: min(1120px, 92%); margin: auto; }
+header { background: #16377d; color: white; }
+header .wrap, strong, .bar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+header .wrap { padding: 1rem 0; }
+strong { font-size: 1.3rem; gap: .6rem; }
+svg { width: 2rem; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+header span { padding-left: 1rem; border-left: 1px solid #95b6ff; }
+.bar { margin: 1.75rem 0 .85rem; justify-content: space-between; }
+h1 { font-size: clamp(1.6rem, 4vw, 2rem); letter-spacing: -.04em; }
+h2 { font-size: 1.18rem; }
+button { font: inherit; font-size: .9rem; color: #16377d; background: white; border: 1px solid #8598b8; padding: .5rem .9rem; border-radius: .5rem; cursor: pointer; }
+button:hover { background: #e5eeff; }
+:focus-visible { outline: 3px solid #bf5200; outline-offset: 3px; }
+.services, dl { display: grid; gap: .8rem; margin: 0; }
+.services { grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); }
+dl { grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); }
+article, dl div, .list { background: white; border: 1px solid #d6dfed; border-radius: .75rem; }
+article, dl div { padding: 1.1rem 1.25rem; overflow-wrap: anywhere; }
+article p { margin: .4rem 0; font-weight: 600; }
+article span, dt, small, footer { font-size: .9rem; color: #465873; }
+dd { font-size: 1.75rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+#queue, #total { color: #1e40af; }
+#done, .ok, .done { color: #116635; }
+#errors, .error, .bad { color: #a72b26; }
+#notice, #gap { color: #79360d; background: #fff2da; border-left: 4px solid #cb680b; margin-bottom: 1rem; padding: .75rem 1rem; }
+#notice:empty { display: none; }
+.list { overflow: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .93rem; white-space: nowrap; }
+th, td { padding: .85rem 1.2rem; }
+th { background: #edf2f9; font-size: .85rem; }
+td { border-top: 1px solid #e1e7f0; }
+td:first-child { font-family: monospace; }
+td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+#empty { padding: 2.5rem 1rem; text-align: center; color: #465873; }
+footer { margin: 1rem 0 3rem; }
