@@ -1,4 +1,61 @@
-# Agno Observability Kit
+# Acessília · Central de observabilidade
+
+O painel de leitura consulta as APIs existentes do Core e da Toolbox. Rode apenas
+na central, com Python 3.11 ou superior. Este perfil usa um processo e dispensa
+Docker, AgentOS, banco local e instalação de agentes no servidor monitorado.
+
+## Início rápido
+
+Na raiz do repositório, em um ambiente virtual ativo, execute
+
+```sh
+python -m pip install -e .
+python -m uvicorn frontend.central:app --host 127.0.0.1 --port 8023
+```
+
+Abra [a central local](http://127.0.0.1:8023). Sem configuração, a tela mostra as
+fontes ausentes e nenhuma chamada externa é feita. Defina no ambiente do processo
+as variáveis necessárias e reinicie o painel. Este perfil não lê `.env` automaticamente.
+
+| Variável | Uso |
+| --- | --- |
+| `ACESSILIA_CORE_URL` | Origem do Core, por exemplo `https://core.example.org`, sem caminho |
+| `ACESSILIA_TOOLBOX_URL` | Origem da Toolbox, por exemplo `https://toolbox.example.org` |
+| `ACESSILIA_OBSERVABILITY_TOKEN` | Credencial de leitura aceita pelo Core para estatísticas e histórico |
+
+Use apenas origens autorizadas. Para o Core com credencial, HTTPS é obrigatório
+fora de 127.0.0.1 e ::1. Mantenha o segredo fora do Git e do navegador.
+O painel não tem login próprio. Mantenha-o em loopback, em uma máquina de
+confiança, com um único processo. Qualquer usuário local com acesso à porta
+pode ler os dados exibidos.
+
+### Dados e limites
+
+| Consulta GET | Intervalo mínimo por processo | Dados |
+| --- | --- | --- |
+| Core `/api/v1/health` | 30 s | Fila, modelo configurado, conectividade e revisão |
+| Toolbox `/v1/health` | 60 s | Disponibilidade da API e versão |
+| Core `/api/v1/stats` | 60 s | Totais do Core e tempo médio das conversões com sucesso |
+| Core `/api/v1/history?limit=100` | 60 s | Até 100 conversões recentes, deduplicadas pelo identificador completo |
+
+O navegador consulta a central enquanto a aba está visível e a atualização ativa.
+As leituras são sequenciais e compartilhadas. Uma solicitação em curso pode terminar
+após a pausa. A saúde do Core também verifica o modelo. A saúde da Toolbox
+não garante que cada provedor esteja pronto. Não há consultas individuais por job.
+
+As duas últimas rotas ficam inativas sem a credencial. A resposta original de
+histórico pode conter dados sensíveis. A central descarta nomes, resumos, erros
+e campos extras antes de armazenar a amostra em memória. A tela abrevia os IDs.
+Se duas janelas consecutivas não se sobrepõem e a nova está cheia, o painel
+avisa sobre uma possível lacuna até o reinício. A detecção é parcial.
+O histórico não é arquivado. Os totais vêm diretamente de `/stats`.
+
+Essas rotas não identificam a origem Telegram de cada conversão, nem informam
+tokens, custos, qualidade da Task 1 ou uso físico da GPU. O painel exibe somente
+o que foi observado. Para testar com respostas simuladas, execute
+`python -m unittest discover -s tests -p test_central.py`.
+
+## Agno Observability Kit (optional)
 
 A standalone observability and test server for an Agno AgentOS application. The observability server and the monitored application can run on different machines. The panel discovers agents, teams and workflows through the AgentOS API. Its test console can run each registered component on demand and show streamed events, results and persisted run metrics. An optional Alloy process beside the application sends metrics, logs and traces to the observability server.
 

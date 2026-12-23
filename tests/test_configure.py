@@ -23,7 +23,8 @@ class ConfigureTests(unittest.TestCase):
     def test_rendered_collectors_have_project_labels(self):
         config = ProjectConfig(
             project_id="sample", environment="production", metrics_target="host.docker.internal:8000",
-            collector_log_dir="/var/log/my-project", observability_ingest_url="http://100.64.0.10",
+            collector_log_dir=str(Path(tempfile.gettempdir()) / "my-project"),
+            observability_ingest_url="http://100.64.0.10",
         )
         text = render_alloy(config)
         self.assertIn('project_id = "sample"', text)
