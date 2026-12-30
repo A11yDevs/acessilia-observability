@@ -4,6 +4,22 @@ O painel de leitura consulta as APIs existentes do Core e da Toolbox. Rode apena
 na central, com Python 3.11 ou superior. Este perfil usa um processo e dispensa
 Docker, AgentOS, banco local e instalação de agentes no servidor monitorado.
 
+## Windows · Central da UFG
+
+1. Baixe o ZIP desta branch em **Code → Download ZIP** e extraia todos os arquivos.
+2. Com [Python 3.11 ou superior](https://www.python.org/downloads/windows/) instalado,
+   abra `Iniciar.cmd` com dois cliques. Na primeira execução, o instalador usa
+   a internet para instalar o projeto e suas dependências em `.venv`.
+3. Confira o destino `https://www.acessilia3.inf.ufg.br` e cole apenas o valor
+   de `OBSERVABILITY_API_TOKEN` no terminal. A entrada é oculta.
+   A Toolbox usa o caminho `/toolbox` no mesmo domínio.
+4. Quando o servidor iniciar, abra [a central](http://127.0.0.1:8023)
+   no mesmo computador. Mantenha o terminal aberto e encerre com Ctrl+C.
+
+O token autoriza consultas globais ao Core. O painel local não exige login.
+Use uma máquina de confiança e distribua o código sem credenciais.
+Para outros servidores, siga o início rápido abaixo.
+
 ## Início rápido
 
 Na raiz do repositório, em um ambiente virtual ativo, execute
