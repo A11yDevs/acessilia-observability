@@ -1,5 +1,15 @@
 # Acessília · Central de observabilidade
 
+## Visão geral
+
+A Central de Observabilidade da Acessília reúne em um painel os indicadores operacionais do Core e da Toolbox. Seu objetivo é ajudar a equipe a acompanhar o serviço, entender o fluxo de conversões e localizar problemas ao longo do processamento de documentos.
+
+Na versão atual, a central consulta as APIs existentes para exibir disponibilidade dos serviços e do modelo, tamanho da fila, estatísticas gerais de conversões e até 100 jobs recentes. As estatísticas e o histórico são globais para o Core monitorado. A central não identifica a qual usuário pertence cada conversão.
+
+A direção do projeto é ampliar essa visão para incluir tempos por etapa, tentativas e fallbacks, uso de modelos, tokens e custos de IA, além de recursos de infraestrutura como CPU, memória, GPU, VRAM, disco, rede e energia. Esses dados detalhados dependem de instrumentação no pipeline e nos servidores que processam os documentos. A versão atual não mede consumo de hardware por job nem calcula custos de IA.
+
+O painel faz consultas de leitura e pode rodar separado dos servidores monitorados. Na configuração local, ele fica acessível apenas pelo próprio computador. A credencial de leitura permite consultar os dados globais do Core, então deve ser compartilhada somente com pessoas autorizadas.
+
 O painel de leitura consulta as APIs existentes do Core e da Toolbox. Rode apenas
 na central, com Python 3.11 ou superior. Este perfil usa um processo e dispensa
 Docker, AgentOS, banco local e instalação de agentes no servidor monitorado.
