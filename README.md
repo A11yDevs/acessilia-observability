@@ -14,7 +14,7 @@ O painel de leitura consulta as APIs existentes do Core e da Toolbox. Rode apena
 na central, com Python 3.11 ou superior. Este perfil usa um processo e dispensa
 Docker, AgentOS, banco local e instalação de agentes no servidor monitorado.
 
-## Windows · Central da UFG
+## Central de Observabilidade
 
 1. Baixe o ZIP desta branch em **Code → Download ZIP** e extraia todos os arquivos.
 2. Com [Python 3.11 ou superior](https://www.python.org/downloads/windows/) instalado,
@@ -76,8 +76,7 @@ Se duas janelas consecutivas não se sobrepõem e a nova está cheia, o painel
 avisa sobre uma possível lacuna até o reinício. A detecção é parcial.
 O histórico não é arquivado. Os totais vêm diretamente de `/stats`.
 
-Essas rotas não identificam a origem Telegram de cada conversão, nem informam
-tokens, custos, qualidade da Task 1 ou uso físico da GPU. O painel exibe somente
+O painel exibe somente
 o que foi observado. Para testar com respostas simuladas, execute
 `python -m unittest discover -s tests -p test_central.py`.
 
