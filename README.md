@@ -1,8 +1,34 @@
 # Acessília · Central de observabilidade
 
+## Visão geral
+
+A Central de Observabilidade da Acessília reúne em um painel os indicadores operacionais do Core e da Toolbox. Seu objetivo é ajudar a equipe a acompanhar o serviço, entender o fluxo de conversões e localizar problemas ao longo do processamento de documentos.
+
+Na versão atual, a central consulta as APIs existentes para exibir disponibilidade dos serviços e do modelo, tamanho da fila, estatísticas gerais de conversões e até 100 jobs recentes. As estatísticas e o histórico são globais para o Core monitorado. A central não identifica a qual usuário pertence cada conversão.
+
+A direção do projeto é ampliar essa visão para incluir tempos por etapa, tentativas e fallbacks, uso de modelos, tokens e custos de IA, além de recursos de infraestrutura como CPU, memória, GPU, VRAM, disco, rede e energia. Esses dados detalhados dependem de instrumentação no pipeline e nos servidores que processam os documentos. A versão atual não mede consumo de hardware por job nem calcula custos de IA.
+
+O painel faz consultas de leitura e pode rodar separado dos servidores monitorados. Na configuração local, ele fica acessível apenas pelo próprio computador. A credencial de leitura permite consultar os dados globais do Core, então deve ser compartilhada somente com pessoas autorizadas.
+
 O painel de leitura consulta as APIs existentes do Core e da Toolbox. Rode apenas
 na central, com Python 3.11 ou superior. Este perfil usa um processo e dispensa
 Docker, AgentOS, banco local e instalação de agentes no servidor monitorado.
+
+## Central de Observabilidade
+
+1. Baixe o ZIP desta branch em **Code → Download ZIP** e extraia todos os arquivos.
+2. Com [Python 3.11 ou superior](https://www.python.org/downloads/windows/) instalado,
+   abra `Iniciar.cmd` com dois cliques. Na primeira execução, o instalador usa
+   a internet para instalar o projeto e suas dependências em `.venv`.
+3. Confira o destino `https://www.acessilia3.inf.ufg.br` e cole apenas o valor
+   de `OBSERVABILITY_API_TOKEN` no terminal. A entrada é oculta.
+   A Toolbox usa o caminho `/toolbox` no mesmo domínio.
+4. Quando o servidor iniciar, abra [a central](http://127.0.0.1:8023)
+   no mesmo computador. Mantenha o terminal aberto e encerre com Ctrl+C.
+
+O token autoriza consultas globais ao Core. O painel local não exige login.
+Use uma máquina de confiança e distribua o código sem credenciais.
+Para outros servidores, siga o início rápido abaixo.
 
 ## Início rápido
 
@@ -20,7 +46,7 @@ as variáveis necessárias e reinicie o painel. Este perfil não lê `.env` auto
 | Variável | Uso |
 | --- | --- |
 | `ACESSILIA_CORE_URL` | Origem do Core, por exemplo `https://core.example.org`, sem caminho |
-| `ACESSILIA_TOOLBOX_URL` | Origem da Toolbox, por exemplo `https://toolbox.example.org` |
+| `ACESSILIA_TOOLBOX_URL` | URL da Toolbox, por exemplo `https://toolbox.example.org` ou `https://example.org/toolbox` |
 | `ACESSILIA_OBSERVABILITY_TOKEN` | Credencial de leitura aceita pelo Core para estatísticas e histórico |
 
 Use apenas origens autorizadas. Para o Core com credencial, HTTPS é obrigatório
@@ -50,8 +76,7 @@ Se duas janelas consecutivas não se sobrepõem e a nova está cheia, o painel
 avisa sobre uma possível lacuna até o reinício. A detecção é parcial.
 O histórico não é arquivado. Os totais vêm diretamente de `/stats`.
 
-Essas rotas não identificam a origem Telegram de cada conversão, nem informam
-tokens, custos, qualidade da Task 1 ou uso físico da GPU. O painel exibe somente
+O painel exibe somente
 o que foi observado. Para testar com respostas simuladas, execute
 `python -m unittest discover -s tests -p test_central.py`.
 

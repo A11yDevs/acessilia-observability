@@ -9,13 +9,15 @@ from urllib.parse import urlsplit
 import httpx
 
 
-def origin(url: str, *, authenticated: bool = False) -> str:
+def origin(url: str, *, authenticated: bool = False, allow_path: bool = False) -> str:
     if not url:
         return ""
     parts = urlsplit(url)
     if (parts.scheme not in {"http", "https"} or not parts.hostname
             or parts.username is not None or parts.query or parts.fragment
-            or parts.path not in {"", "/"} or "\\" in url or not url.isascii()
+            or (not allow_path and parts.path not in {"", "/"})
+            or (allow_path and any(segment in {".", ".."} for segment in parts.path.split("/")))
+            or "\\" in url or not url.isascii()
             or any(c.isspace() for c in url)):
         raise ValueError("Use uma origem HTTP(S) sem caminho, credenciais ou parâmetros.")
     if authenticated and parts.scheme != "https" and parts.hostname not in {"127.0.0.1", "::1"}:
@@ -79,7 +81,7 @@ def history(rows):
 class Monitor:
     def __init__(self, client: httpx.AsyncClient, core="", toolbox="", token=""):
         core = origin(core, authenticated=bool(token))
-        toolbox = origin(toolbox)
+        toolbox = origin(toolbox, allow_path=True)
         self.client = client
         self.token = token
         self.sources = {
